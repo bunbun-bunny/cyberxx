@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sentinel Tactical Interface - Case Repository</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#005763",
+                        "tertiary-fixed-dim": "#ffb957",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary": "#00363e",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#006877",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffddb8",
+                        "error-container": "#93000a",
+                        "secondary-container": "#ee9800",
+                        "on-surface": "#dae2fd",
+                        "outline": "#859397",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "background": "#0b1326",
+                        "surface-tint": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#6e4600",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb5",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3c494c",
+                        "on-primary-fixed": "#001f25",
+                        "secondary": "#ffb95f",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#462b00",
+                        "primary": "#8aebff",
+                        "on-secondary": "#472a00",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#ffb13b",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffd6a3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#22d3ee",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "stack-loose": "24px",
+                        "stack-compact": "8px",
+                        "container-margin": "24px",
+                        "stack-default": "16px"
+                    },
+                    "fontFamily": {
+                        "geist": ["Geist"],
+                        "mono": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 2px; }
+        
+        tbody tr:nth-child(even) { background-color: #131b2e; }
+        tbody tr { transition: transform 0.2s ease, background-color 0.2s ease; }
+        
+        .corner-cut {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #2fd9f4 !important;
+            box-shadow: 0 0 8px rgba(47, 217, 244, 0.4) !important;
+            outline: none !important;
+        }
+        
+        .tactical-hover:hover { background-color: rgba(47, 217, 244, 0.08); }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden dark">
+
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 gap-stack-default bg-surface-container border-r border-outline-variant w-64 z-50">
+    <div class="flex flex-col gap-unit mb-6">
+        <h1 class="font-headline-sm text-headline-sm font-black text-primary">Sentinel</h1>
+        <p class="font-label-caps text-label-caps uppercase tracking-widest text-outline">Tactical Interface</p>
+    </div>
+    <nav class="flex flex-col gap-2 flex-grow">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-geist text-body-md">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-[#0b1326] rounded-none transition-all" href="/cases">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <span class="font-geist text-body-md font-bold">Cases</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/evidence">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-geist text-body-md">Evidence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/intelligence">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-geist text-body-md">Intelligence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-geist text-body-md">Settings</span>
+        </a>
+    </nav>
+    <a href="/new-incident" class="mt-auto bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 transition-all active:opacity-80">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+        <span class="text-body-md">New Incident</span>
+    </a>
+</aside>
+
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 h-16 flex justify-between items-center px-container-margin z-40 bg-surface border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+        <span class="font-headline-sm text-headline-sm font-bold text-primary">Case Repository</span>
+    </div>
+    <div class="flex items-center gap-stack-default">
+        <button class="p-2 tactical-hover rounded-none transition-colors duration-200 text-outline">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+            <div class="text-right hidden sm:block">
+                <p class="font-geist text-body-md font-bold text-on-surface">Officer J. Doe</p>
+                <p class="font-geist text-[10px] uppercase text-outline tracking-tighter">Badge #8821</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-primary">account_circle</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT CANVAS -->
+<main class="pt-16 lg:pl-64 h-screen flex flex-col bg-background">
+    <div class="flex-grow p-container-margin overflow-y-auto custom-scrollbar">
+        <!-- SEARCH AND FILTER BLOCK -->
+        <section class="bg-surface-container-low border border-outline-variant p-stack-default mb-stack-loose rounded-none">
+            <div class="flex flex-col md:flex-row gap-gutter">
+                <!-- Large Search Bar -->
+                <div class="relative flex-grow">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+                    <input id="searchInput" class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-none font-body-md text-on-surface" placeholder="Search case ID, title, or keywords..." type="text"/>
+                </div>
+                <!-- Advanced Filters Toggle -->
+                <button class="flex items-center gap-2 px-6 py-3 border border-outline-variant font-geist text-body-md text-on-surface-variant tactical-hover transition-all rounded-none" id="filterToggle">
+                    <span class="material-symbols-outlined">tune</span>
+                    Advanced Filters
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <!-- Primary Quick Action -->
+                <a href="/new-incident" class="bg-primary-container text-[#0b1326] px-6 py-3 font-geist text-body-md font-bold rounded-none corner-cut flex items-center gap-2 hover:brightness-110 transition-all">
+                    <span class="material-symbols-outlined">add</span>
+                    File Incident
+                </a>
+            </div>
+            <!-- Expandable Filter Panel -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mt-stack-default pt-stack-default border-t border-outline-variant" id="filterPanel">
+                <div class="flex flex-col gap-unit">
+                    <label class="font-body-sm text-outline">Lead Officer</label>
+                    <select id="officerFilter" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+                        <option value="">All Personnel</option>
+                        <option value="Sarah Chen">Officer Sarah Chen</option>
+                        <option value="Mark Sloan">Detective Mark Sloan</option>
+                        <option value="James Wilson">Officer James Wilson</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-unit">
+                    <label class="font-body-sm text-outline">Crime Category</label>
+                    <select id="categoryFilter" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+                        <option value="">All Categories</option>
+                        <option value="Cybercrime">Cybercrime</option>
+                        <option value="Financial Fraud">Financial Fraud</option>
+                        <option value="Narcotics">Narcotics</option>
+                        <option value="Homicide">Homicide</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-unit col-span-2">
+                    <label class="font-body-sm text-outline">Status</label>
+                    <div class="flex flex-wrap gap-2" id="statusFilterButtons">
+                        <span data-status="" class="status-btn px-3 py-1 bg-primary text-[#0b1326] text-[11px] font-bold rounded-none border-l-2 border-primary cursor-pointer transition-all">All</span>
+                        <span data-status="Active" class="status-btn px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-outline cursor-pointer hover:bg-outline/20 transition-all">Active</span>
+                        <span data-status="Critical" class="status-btn px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-outline cursor-pointer hover:bg-outline/20 transition-all">Critical</span>
+                        <span data-status="On Hold" class="status-btn px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-outline cursor-pointer hover:bg-outline/20 transition-all">On Hold</span>
+                        <span data-status="Closed" class="status-btn px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-outline cursor-pointer hover:bg-outline/20 transition-all">Closed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BULK ACTIONS BAR -->
+        <div class="flex justify-between items-center mb-stack-compact px-2">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <input id="selectAllCheckbox" class="w-4 h-4 text-primary bg-surface-container border-outline-variant rounded-none focus:ring-primary cursor-pointer" type="checkbox"/>
+                    <span class="text-body-sm text-outline">Select All</span>
+                </div>
+                <div class="h-4 w-px bg-outline-variant"></div>
+                <div class="flex items-center gap-3">
+                    <button id="exportBtn" class="flex items-center gap-1 text-body-sm text-on-surface-variant hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">ios_share</span> Export
+                    </button>
+                </div>
+            </div>
+            <div class="text-body-sm text-outline">
+                Showing <span id="resultsCount" class="font-bold text-on-surface">0 - 0</span> of <span id="totalCount" class="font-bold text-on-surface">0</span> cases
+            </div>
+        </div>
+
+        <!-- COMPREHENSIVE DATA TABLE -->
+        <div class="bg-surface-container border border-outline-variant rounded-none overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-highest text-primary">
+                            <th class="p-4 w-12"><input id="headerCheckbox" class="w-4 h-4 bg-surface border-outline-variant rounded-none focus:ring-primary" type="checkbox"/></th>
+                            <th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Case ID</th>
+                            <th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Case Title</th>
+                            <th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Lead Investigator</th>
+                            <th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Status</th>
+                            <th class="p-4 font-label-caps text-label-caps uppercase tracking-wider text-right">Date Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="caseTableBody" class="text-body-md text-on-surface divide-y divide-outline-variant">
+                        <!-- Dynamic Rows Inject Here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAGINATION AND CONTROLS -->
+        <footer class="mt-stack-loose flex flex-col md:flex-row justify-between items-center gap-gutter">
+            <div class="flex items-center gap-4">
+                <span class="text-body-sm text-outline">Results per page</span>
+                <select id="limitSelect" class="p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+            <div class="flex items-center gap-1" id="paginationWrapper">
+                <!-- Dynamic Page Buttons -->
+            </div>
+        </footer>
+    </div>
+</main>
+
+<script>
+    // Sync Settings header info
+    async function syncHeader() {
+        try {
+            const res = await fetch('/api/settings');
+            const settings = await res.json();
+            if (settings.officerName) {
+                document.querySelector('header p.font-bold').textContent = settings.officerName;
+                document.querySelector('header p.uppercase').textContent = `Badge #${settings.badgeNumber}`;
+            }
+        } catch (e) {
+            console.error("Header settings sync error:", e);
+        }
+    }
+
+    // State Variables
+    let cases = [];
+    let filteredCases = [];
+    let currentPage = 1;
+    let limit = 10;
+    let currentStatusFilter = "";
+
+    // DOM Elements
+    const searchInput = document.getElementById('searchInput');
+    const officerFilter = document.getElementById('officerFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const tableBody = document.getElementById('caseTableBody');
+    const totalCountEl = document.getElementById('totalCount');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const limitSelect = document.getElementById('limitSelect');
+    const paginationWrapper = document.getElementById('paginationWrapper');
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const headerCheckbox = document.getElementById('headerCheckbox');
+    const filterToggle = document.getElementById('filterToggle');
+    const filterPanel = document.getElementById('filterPanel');
+    const exportBtn = document.getElementById('exportBtn');
+
+    // Advanced Filter Toggle Logic
+    let isExpanded = false;
+    filterToggle.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        filterPanel.classList.toggle('hidden', !isExpanded);
+        filterToggle.querySelector('.material-symbols-outlined:last-child').innerText = isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down';
+    });
+
+    // Initialize state
+    filterPanel.classList.add('hidden');
+
+    // Load cases from REST API
+    async function loadCases() {
+        try {
+            const res = await fetch('/api/cases');
+            cases = await res.json();
+            applyFilters();
+        } catch (e) {
+            console.error("Failed to load cases", e);
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-error">CRITICAL ERROR: Failed to retrieve case data from repository.</td></tr>`;
+        }
+    }
+
+    // Apply Filter Logic
+    function applyFilters() {
+        const query = searchInput.value.toLowerCase().trim();
+        const officer = officerFilter.value;
+        const category = categoryFilter.value;
+
+        filteredCases = cases.filter(c => {
+            const matchesQuery = !query || 
+                c.id.toLowerCase().includes(query) || 
+                c.title.toLowerCase().includes(query) || 
+                c.investigator.toLowerCase().includes(query) ||
+                (c.description && c.description.toLowerCase().includes(query));
+            
+            const matchesOfficer = !officer || c.investigator === officer;
+            const matchesCategory = !category || c.category === category;
+            const matchesStatus = !currentStatusFilter || c.status === currentStatusFilter;
+
+            return matchesQuery && matchesOfficer && matchesCategory && matchesStatus;
+        });
+
+        currentPage = 1;
+        renderTable();
+    }
+
+    // Get Avatar Color
+    function getAvatarColorClass(name) {
+        if (name.includes("Chen")) return "bg-primary-container text-[#00363e]";
+        if (name.includes("Sloan")) return "bg-tertiary-container text-[#462b00]";
+        if (name.includes("Wilson")) return "bg-surface-bright text-on-surface";
+        return "bg-surface-variant text-outline";
+    }
+
+    // Get Status Class Details
+    function getStatusConfig(status) {
+        switch(status) {
+            case 'Active':
+                return { text: 'text-primary', dot: 'bg-primary animate-pulse' };
+            case 'Critical':
+                return { text: 'text-tertiary-container', dot: 'bg-tertiary-container' };
+            case 'On Hold':
+                return { text: 'text-outline', dot: 'bg-outline' };
+            case 'Closed':
+                return { text: 'text-outline-variant', dot: 'bg-outline-variant' };
+            default:
+                return { text: 'text-on-surface', dot: 'bg-on-surface' };
+        }
+    }
+
+    // Render Table Body
+    function renderTable() {
+        const total = filteredCases.length;
+        const start = (currentPage - 1) * limit;
+        const end = Math.min(start + limit, total);
+
+        tableBody.innerHTML = '';
+        totalCountEl.textContent = total;
+
+        if (total === 0) {
+            resultsCountEl.textContent = "0 - 0";
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-outline">NO RECORDS FOUND matching current filters.</td></tr>`;
+            renderPagination(0);
+            return;
+        }
+
+        resultsCountEl.textContent = `${start + 1} - ${end}`;
+        const pageItems = filteredCases.slice(start, end);
+
+        pageItems.forEach(c => {
+            const statusConfig = getStatusConfig(c.status);
+            const avatarClass = getAvatarColorClass(c.investigator);
+            const firstLetter = c.investigator ? c.investigator.charAt(0) : '?';
+
+            const tr = document.createElement('tr');
+            tr.className = "tactical-hover group cursor-pointer transition-colors";
+            tr.innerHTML = `
+                <td class="p-4" onclick="event.stopPropagation()"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none" type="checkbox"/></td>
+                <td class="p-4 font-body-md text-primary font-bold underline-offset-4 group-hover:underline">${c.id}</td>
+                <td class="p-4 font-medium">${c.title}</td>
+                <td class="p-4 flex items-center gap-2 mt-1.5">
+                    <div class="w-6 h-6 rounded-full ${avatarClass} flex items-center justify-center font-bold text-[10px]">
+                        ${firstLetter}
+                    </div>
+                    <span>${c.investigator}</span>
+                </td>
+                <td class="p-4">
+                    <span class="flex items-center gap-1.5 font-body-sm ${statusConfig.text}">
+                        <span class="w-2 h-2 rounded-full ${statusConfig.dot}"></span>
+                        ${c.status}
+                    </span>
+                </td>
+                <td class="p-4 text-right text-outline font-body-sm">${c.dateCreated}</td>
+            `;
+
+            // Micro-interaction translate and Redirect to detail view
+            tr.addEventListener('mouseenter', () => tr.style.transform = 'translateX(4px)');
+            tr.addEventListener('mouseleave', () => tr.style.transform = 'translateX(0px)');
+            tr.addEventListener('click', () => {
+                window.location.href = `/case-detail?id=${c.id}`;
+            });
+
+            tableBody.appendChild(tr);
+        });
+
+        renderPagination(total);
+    }
+
+    // Render Pagination Controls
+    function renderPagination(total) {
+        const pageCount = Math.ceil(total / limit);
+        paginationWrapper.innerHTML = '';
+
+        if (pageCount <= 1) return;
+
+        // First page
+        const firstBtn = document.createElement('button');
+        firstBtn.className = "w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary";
+        firstBtn.innerHTML = `<span class="material-symbols-outlined">first_page</span>`;
+        firstBtn.onclick = () => { currentPage = 1; renderTable(); };
+        paginationWrapper.appendChild(firstBtn);
+
+        // Prev page
+        const prevBtn = document.createElement('button');
+        prevBtn.className = "w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary";
+        prevBtn.innerHTML = `<span class="material-symbols-outlined">chevron_left</span>`;
+        prevBtn.onclick = () => { currentPage = Math.max(1, currentPage - 1); renderTable(); };
+        paginationWrapper.appendChild(prevBtn);
+
+        const listContainer = document.createElement('div');
+        listContainer.className = "flex items-center mx-2 gap-1";
+
+        for (let i = 1; i <= pageCount; i++) {
+            const btn = document.createElement('button');
+            btn.className = i === currentPage 
+                ? "w-10 h-10 flex items-center justify-center bg-primary text-[#0b1326] font-bold rounded-none"
+                : "w-10 h-10 flex items-center justify-center tactical-hover font-bold rounded-none text-on-surface";
+            btn.textContent = i;
+            btn.onclick = () => { currentPage = i; renderTable(); };
+            listContainer.appendChild(btn);
+        }
+        paginationWrapper.appendChild(listContainer);
+
+        // Next page
+        const nextBtn = document.createElement('button');
+        nextBtn.className = "w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary";
+        nextBtn.innerHTML = `<span class="material-symbols-outlined">chevron_right</span>`;
+        nextBtn.onclick = () => { currentPage = Math.min(pageCount, currentPage + 1); renderTable(); };
+        paginationWrapper.appendChild(nextBtn);
+
+        // Last page
+        const lastBtn = document.createElement('button');
+        lastBtn.className = "w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary";
+        lastBtn.innerHTML = `<span class="material-symbols-outlined">last_page</span>`;
+        lastBtn.onclick = () => { currentPage = pageCount; renderTable(); };
+        paginationWrapper.appendChild(lastBtn);
+    }
+
+    // Set Status Filter Button Highlight
+    document.querySelectorAll('#statusFilterButtons .status-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('#statusFilterButtons .status-btn').forEach(b => {
+                b.className = "status-btn px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-outline cursor-pointer hover:bg-outline/20 transition-all";
+            });
+            btn.className = "status-btn px-3 py-1 bg-primary text-[#0b1326] text-[11px] font-bold rounded-none border-l-2 border-primary cursor-pointer transition-all";
+            currentStatusFilter = btn.getAttribute('data-status');
+            applyFilters();
+        });
+    });
+
+    // Event Listeners
+    searchInput.addEventListener('input', applyFilters);
+    officerFilter.addEventListener('change', applyFilters);
+    categoryFilter.addEventListener('change', applyFilters);
+    limitSelect.addEventListener('change', (e) => {
+        limit = parseInt(e.target.value);
+        currentPage = 1;
+        renderTable();
+    });
+
+    // Header and Select All handlers
+    selectAllCheckbox.addEventListener('change', (e) => {
+        headerCheckbox.checked = e.target.checked;
+        tableBody.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = e.target.checked);
+    });
+    headerCheckbox.addEventListener('change', (e) => {
+        selectAllCheckbox.checked = e.target.checked;
+        tableBody.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = e.target.checked);
+    });
+
+    // Export button callback
+    exportBtn.addEventListener('click', () => {
+        const activeCheckboxes = tableBody.querySelectorAll('input[type="checkbox"]:checked');
+        if (activeCheckboxes.length === 0) {
+            alert("No rows selected for export. Toggle items on the left.");
+            return;
+        }
+        let exportedIds = [];
+        activeCheckboxes.forEach(cb => {
+            const row = cb.closest('tr');
+            if (row) {
+                const idText = row.querySelector('td:nth-child(2)').textContent;
+                exportedIds.push(idText);
+            }
+        });
+        alert(`Exporting ${exportedIds.length} Cases to local disk: \n${exportedIds.join(', ')}`);
+    });
+
+    // Init Page load
+    syncHeader();
+    loadCases();
+</script>
+</body>
+</html>

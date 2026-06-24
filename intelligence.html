@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sentinel Tactical Interface - Intelligence Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#005763",
+                        "tertiary-fixed-dim": "#ffb957",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary": "#00363e",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#006877",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffddb8",
+                        "error-container": "#93000a",
+                        "secondary-container": "#ee9800",
+                        "on-surface": "#dae2fd",
+                        "outline": "#859397",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "background": "#0b1326",
+                        "surface-tint": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#6e4600",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb5",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3c494c",
+                        "on-primary-fixed": "#001f25",
+                        "secondary": "#ffb95f",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#462b00",
+                        "primary": "#8aebff",
+                        "on-secondary": "#472a00",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#ffb13b",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffd6a3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#22d3ee",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "stack-loose": "24px",
+                        "stack-compact": "8px",
+                        "container-margin": "24px",
+                        "stack-default": "16px"
+                    },
+                    "fontFamily": {
+                        "geist": ["Geist"],
+                        "mono": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 2px; }
+        
+        .corner-cut {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #2fd9f4 !important;
+            box-shadow: 0 0 8px rgba(47, 217, 244, 0.4) !important;
+            outline: none !important;
+        }
+        
+        .tactical-hover:hover { background-color: rgba(47, 217, 244, 0.08); }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden dark">
+
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 gap-stack-default bg-surface-container border-r border-outline-variant w-64 z-50">
+    <div class="flex flex-col gap-unit mb-6">
+        <h1 class="font-headline-sm text-headline-sm font-black text-primary">Sentinel</h1>
+        <p class="font-label-caps text-label-caps uppercase tracking-widest text-outline">Tactical Interface</p>
+    </div>
+    <nav class="flex flex-col gap-2 flex-grow">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-geist text-body-md">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/cases">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <span class="font-geist text-body-md">Cases</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/evidence">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-geist text-body-md">Evidence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-[#0b1326] rounded-none transition-all" href="/intelligence">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-geist text-body-md font-bold">Intelligence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-geist text-body-md">Settings</span>
+        </a>
+    </nav>
+    <a href="/new-incident" class="mt-auto bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 transition-all active:opacity-80">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+        <span class="text-body-md">New Incident</span>
+    </a>
+</aside>
+
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 h-16 flex justify-between items-center px-container-margin z-40 bg-surface border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+        <span class="font-headline-sm text-headline-sm font-bold text-primary">Tactical Threat Intelligence</span>
+    </div>
+    <div class="flex items-center gap-stack-default">
+        <button class="p-2 hover:bg-surface-container-high rounded-none transition-colors duration-200 text-outline">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+            <div class="text-right hidden sm:block">
+                <p class="font-geist text-body-md font-bold text-on-surface">Officer J. Doe</p>
+                <p class="font-geist text-[10px] uppercase text-outline tracking-tighter">Badge #8821</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-primary">account_circle</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT CANVAS -->
+<main class="pt-16 lg:pl-64 h-screen flex flex-col bg-background">
+    <div class="flex-grow p-container-margin overflow-y-auto custom-scrollbar flex flex-col gap-6">
+        
+        <!-- SEARCH & ACTION HEADER -->
+        <section class="bg-surface-container-low border border-outline-variant p-4 flex flex-col sm:flex-row gap-4 justify-between items-center">
+            <div class="relative w-full sm:w-1/2">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+                <input id="searchInput" class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface focus:outline-none" placeholder="Filter intel reports by keywords, sources..." type="text"/>
+            </div>
+            
+            <button id="openModalBtn" class="bg-primary-container text-[#0b1326] px-5 py-2 font-geist text-body-sm font-bold rounded-none corner-cut flex items-center gap-2 hover:brightness-110 transition-all">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                File Intelligence Bulletin
+            </button>
+        </section>
+
+        <!-- FEED LIST OF INTEL CARD ITEMS -->
+        <div class="flex flex-col gap-4" id="intelFeed">
+            <!-- Dynamic elements loaded here -->
+        </div>
+
+    </div>
+</main>
+
+<!-- MODAL: ADD INTEL REPORT -->
+<div id="intelModal" class="fixed inset-0 bg-surface/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-surface-container border border-primary w-full max-w-lg p-6 shadow-2xl flex flex-col gap-4">
+        <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+            <h3 class="font-geist font-black text-headline-sm text-primary uppercase">File Intelligence Bulletin</h3>
+            <button id="closeModalBtn" class="text-outline hover:text-on-surface">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        
+        <form id="intelForm" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+                <label class="font-body-sm text-outline">Intel Title / Header</label>
+                <input id="formTitle" required type="text" placeholder="e.g. Threat Actor IP Infrastructure Cluster" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                    <label class="font-body-sm text-outline">Collection Vector</label>
+                    <select id="formType" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface">
+                        <option value="Signals Intel">Signals Intel</option>
+                        <option value="Human Intel">Human Intel</option>
+                        <option value="Open Source">Open Source</option>
+                        <option value="Imagery Intel">Imagery Intel</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="font-body-sm text-outline">Credibility Level</label>
+                    <select id="formStatus" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface">
+                        <option value="Verified">Verified</option>
+                        <option value="Corroborated">Corroborated</option>
+                        <option value="Unverified">Unverified</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-1">
+                <label class="font-body-sm text-outline">Intel Source Details</label>
+                <input id="formSource" required type="text" placeholder="e.g. Signal Intercept 21-A" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="font-body-sm text-outline">Intelligence payload (RAW TEXT)</label>
+                <textarea id="formContent" required rows="4" placeholder="Enter intercepts, decrypted texts, field summaries, and IP records..." class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface custom-scrollbar resize-none font-mono"></textarea>
+            </div>
+            
+            <div class="flex justify-end gap-3 border-t border-outline-variant pt-4 mt-2">
+                <button type="button" id="cancelModalBtn" class="px-5 py-2 border border-outline-variant text-outline hover:text-on-surface text-body-sm font-geist rounded-none">Cancel</button>
+                <button type="submit" class="px-5 py-2 bg-primary text-[#0b1326] font-bold text-body-sm font-geist rounded-none corner-cut hover:brightness-110">Broadcast Bulletin</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Sync Settings header info
+    async function syncHeader() {
+        try {
+            const res = await fetch('/api/settings');
+            const settings = await res.json();
+            if (settings.officerName) {
+                document.querySelector('header p.font-bold').textContent = settings.officerName;
+                document.querySelector('header p.uppercase').textContent = `Badge #${settings.badgeNumber}`;
+            }
+        } catch (e) {
+            console.error("Header settings sync error:", e);
+        }
+    }
+
+    // State Variables
+    let intelList = [];
+
+    // DOM Elements
+    const intelFeed = document.getElementById('intelFeed');
+    const searchInput = document.getElementById('searchInput');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const intelModal = document.getElementById('intelModal');
+    const intelForm = document.getElementById('intelForm');
+
+    // Modal Control
+    openModalBtn.addEventListener('click', () => intelModal.classList.remove('hidden'));
+    const hideModal = () => {
+        intelForm.reset();
+        intelModal.classList.add('hidden');
+    };
+    closeModalBtn.addEventListener('click', hideModal);
+    cancelModalBtn.addEventListener('click', hideModal);
+
+    // Fetch Intel list
+    async function loadIntel() {
+        try {
+            const res = await fetch('/api/intelligence');
+            intelList = await res.json();
+            renderIntel();
+        } catch(e) {
+            console.error("Intel retrieval failed:", e);
+            intelFeed.innerHTML = `<div class="p-8 text-center text-error border border-outline-variant font-mono">CRITICAL ERROR: Failed to interface with Intel server nodes.</div>`;
+        }
+    }
+
+    // Get credibility styling
+    function getStatusBadgeStyle(status) {
+        if (status === 'Verified') return 'bg-primary/10 text-primary border-l-2 border-primary';
+        if (status === 'Corroborated') return 'bg-tertiary-container/10 text-tertiary-container border-l-2 border-tertiary-container';
+        return 'bg-outline/10 text-outline border-l-2 border-outline';
+    }
+
+    // Render Cards
+    function renderIntel() {
+        const query = searchInput.value.toLowerCase().trim();
+        const filtered = intelList.filter(i => {
+            return !query || 
+                i.title.toLowerCase().includes(query) || 
+                i.content.toLowerCase().includes(query) || 
+                i.source.toLowerCase().includes(query) ||
+                i.type.toLowerCase().includes(query);
+        });
+
+        intelFeed.innerHTML = '';
+
+        if (filtered.length === 0) {
+            intelFeed.innerHTML = `<div class="p-8 text-center text-outline border border-outline-variant font-mono">NO ACTIVE THREAT TELEMETRY MATCHING FILTERS.</div>`;
+            return;
+        }
+
+        filtered.forEach(intel => {
+            const badgeStyle = getStatusBadgeStyle(intel.status);
+            
+            const card = document.createElement('div');
+            card.className = "bg-surface-container border border-outline-variant p-5 hover:border-primary/50 transition-colors flex flex-col gap-3 relative";
+            card.innerHTML = `
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs text-outline px-2 py-0.5 bg-surface-container-highest border border-outline-variant uppercase">${intel.id}</span>
+                        <h4 class="font-geist font-bold text-headline-sm text-on-surface">${intel.title}</h4>
+                    </div>
+                    <span class="px-3 py-0.5 text-[10px] font-bold uppercase ${badgeStyle}">${intel.status}</span>
+                </div>
+                
+                <p class="font-mono text-body-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant/30 p-3 leading-relaxed whitespace-pre-wrap">${intel.content}</p>
+                
+                <div class="flex flex-wrap justify-between items-center font-mono text-[10px] text-outline border-t border-outline-variant/30 pt-3 mt-1">
+                    <div class="flex gap-4">
+                        <span>COLLECTION VECTOR: <strong class="text-on-surface">${intel.type}</strong></span>
+                        <span>SOURCE ORIGIN: <strong class="text-on-surface">${intel.source}</strong></span>
+                    </div>
+                    <span>FILED: ${intel.dateCreated}</span>
+                </div>
+            `;
+            intelFeed.appendChild(card);
+        });
+    }
+
+    searchInput.addEventListener('input', renderIntel);
+
+    // Form Submission
+    intelForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        
+        const payload = {
+            title: document.getElementById('formTitle').value,
+            type: document.getElementById('formType').value,
+            status: document.getElementById('formStatus').value,
+            source: document.getElementById('formSource').value,
+            content: document.getElementById('formContent').value
+        };
+
+        try {
+            const res = await fetch('/api/intelligence', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (result.success) {
+                hideModal();
+                loadIntel();
+            } else {
+                alert("Intel bulletin failed to publish.");
+            }
+        } catch(err) {
+            console.error("Bulletins publish submit error:", err);
+            alert("Error communicating bulletin to server node.");
+        }
+    });
+
+    // Init
+    syncHeader();
+    loadIntel();
+</script>
+</body>
+</html>

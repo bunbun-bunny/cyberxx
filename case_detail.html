@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sentinel Tactical Interface - Case Detail File</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#005763",
+                        "tertiary-fixed-dim": "#ffb957",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary": "#00363e",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#006877",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffddb8",
+                        "error-container": "#93000a",
+                        "secondary-container": "#ee9800",
+                        "on-surface": "#dae2fd",
+                        "outline": "#859397",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "background": "#0b1326",
+                        "surface-tint": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#6e4600",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb5",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3c494c",
+                        "on-primary-fixed": "#001f25",
+                        "secondary": "#ffb95f",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#462b00",
+                        "primary": "#8aebff",
+                        "on-secondary": "#472a00",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#ffb13b",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffd6a3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#22d3ee",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "stack-loose": "24px",
+                        "stack-compact": "8px",
+                        "container-margin": "24px",
+                        "stack-default": "16px"
+                    },
+                    "fontFamily": {
+                        "geist": ["Geist"],
+                        "mono": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 2px; }
+        
+        .corner-cut {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #2fd9f4 !important;
+            box-shadow: 0 0 8px rgba(47, 217, 244, 0.4) !important;
+            outline: none !important;
+        }
+        
+        .tactical-hover:hover { background-color: rgba(47, 217, 244, 0.08); }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden dark">
+
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 gap-stack-default bg-surface-container border-r border-outline-variant w-64 z-50">
+    <div class="flex flex-col gap-unit mb-6">
+        <h1 class="font-headline-sm text-headline-sm font-black text-primary">Sentinel</h1>
+        <p class="font-label-caps text-label-caps uppercase tracking-widest text-outline">Tactical Interface</p>
+    </div>
+    <nav class="flex flex-col gap-2 flex-grow">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-geist text-body-md">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-[#0b1326] rounded-none transition-all" href="/cases">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <span class="font-geist text-body-md font-bold">Cases</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/evidence">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-geist text-body-md">Evidence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/intelligence">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-geist text-body-md">Intelligence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-geist text-body-md">Settings</span>
+        </a>
+    </nav>
+    <a href="/new-incident" class="mt-auto bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 transition-all active:opacity-80">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+        <span class="text-body-md">New Incident</span>
+    </a>
+</aside>
+
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 h-16 flex justify-between items-center px-container-margin z-40 bg-surface border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+        <a href="/cases" class="text-outline hover:text-primary transition-colors flex items-center gap-1 font-geist text-body-sm">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Back to Case Repository
+        </a>
+    </div>
+    <div class="flex items-center gap-stack-default">
+        <button class="p-2 hover:bg-surface-container-high rounded-none transition-colors duration-200 text-outline">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+            <div class="text-right hidden sm:block">
+                <p class="font-geist text-body-md font-bold text-on-surface">Officer J. Doe</p>
+                <p class="font-geist text-[10px] uppercase text-outline tracking-tighter">Badge #8821</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-primary">account_circle</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT CANVAS -->
+<main class="pt-16 lg:pl-64 h-screen flex flex-col bg-background">
+    <div class="flex-grow p-container-margin overflow-y-auto custom-scrollbar">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            
+            <!-- LEFT AREA: CASE LOGS, FILE BRIEFING (2/3 width) -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                
+                <!-- HEADER DETAILS -->
+                <div class="bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span id="caseIdBadge" class="font-mono text-xs text-outline px-2 py-0.5 bg-surface-container-highest border border-outline-variant uppercase">NY-2023-XXXX</span>
+                            <h2 id="caseTitle" class="font-geist font-black text-[24px] text-primary mt-2">Loading Operation...</h2>
+                        </div>
+                        <span id="caseStatus" class="px-3 py-1 text-xs font-bold uppercase border-l-2">ACTIVE</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-[11px] text-outline border-t border-outline-variant/30 pt-4 mt-2">
+                        <div>
+                            <p class="text-outline-variant uppercase">Classification</p>
+                            <p id="caseCategory" class="text-on-surface font-bold mt-0.5">-</p>
+                        </div>
+                        <div>
+                            <p class="text-outline-variant uppercase">Lead Officer</p>
+                            <p id="caseOfficer" class="text-on-surface font-bold mt-0.5">-</p>
+                        </div>
+                        <div>
+                            <p class="text-outline-variant uppercase">Badge ID</p>
+                            <p id="caseBadge" class="text-on-surface font-bold mt-0.5">-</p>
+                        </div>
+                        <div>
+                            <p class="text-outline-variant uppercase">Filing Date</p>
+                            <p id="caseDate" class="text-on-surface font-bold mt-0.5">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DESCRIPTION BRIEFING -->
+                <div class="bg-surface-container border border-outline-variant p-6">
+                    <h3 class="font-geist font-bold text-headline-sm text-on-surface border-b border-outline-variant/30 pb-2 mb-3">Case Briefing Summary</h3>
+                    <p id="caseDescription" class="font-mono text-body-sm text-on-surface-variant leading-relaxed whitespace-pre-wrap">Loading description content...</p>
+                </div>
+
+                <!-- CASE SPECIFIC EVIDENCE LOCKER -->
+                <div class="bg-surface-container border border-outline-variant">
+                    <div class="p-4 bg-surface-container-highest border-b border-outline-variant flex justify-between items-center">
+                        <span class="font-label-caps text-label-caps text-primary uppercase">Associated Case Evidence Locker</span>
+                        <button id="addEvidenceQuickBtn" class="font-mono text-xs text-primary flex items-center gap-1 hover:underline">
+                            <span class="material-symbols-outlined text-sm">cloud_upload</span>
+                            Secure New Item
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low text-outline text-[10px] uppercase font-label-caps border-b border-outline-variant">
+                                    <th class="p-3 w-24">ID</th>
+                                    <th class="p-3">Title</th>
+                                    <th class="p-3 w-28">Type</th>
+                                    <th class="p-3 w-28">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="caseEvidenceBody" class="text-body-md text-on-surface divide-y divide-outline-variant/20 font-mono">
+                                <!-- Dynamic case evidence rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CASE LOG HISTORY NOTES -->
+                <div class="bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+                    <h3 class="font-geist font-bold text-headline-sm text-on-surface border-b border-outline-variant/30 pb-2">Timeline Updates & Case Logs</h3>
+                    
+                    <div class="flex flex-col gap-3 max-h-72 overflow-y-auto pr-2 custom-scrollbar" id="caseNotesContainer">
+                        <!-- Dynamic notes list -->
+                    </div>
+                    
+                    <form id="addNoteForm" class="border-t border-outline-variant/30 pt-4 mt-2 flex flex-col gap-2">
+                        <label class="font-body-sm text-outline font-mono uppercase">Append Progress Signature Note</label>
+                        <div class="flex gap-2">
+                            <input id="noteInput" required type="text" placeholder="Write operational progress log entry..." class="flex-grow p-2.5 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface" />
+                            <button type="submit" class="bg-primary text-[#0b1326] px-5 py-2 font-geist font-bold text-body-sm corner-cut hover:brightness-110">
+                                Commit Log
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+            </div>
+
+            <!-- RIGHT ACTION SIDEBAR (1/3 width) -->
+            <div class="bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+                <h3 class="font-geist font-bold text-headline-sm text-on-surface border-b border-outline-variant/30 pb-2">Operation Controls</h3>
+                
+                <p class="text-outline text-body-sm">Operational quick actions linked directly to case context.</p>
+                
+                <div class="flex flex-col gap-3 mt-2">
+                    <button id="addEvidenceLinkBtn" class="bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+                        <span>Log Evidence File</span>
+                    </button>
+                    
+                    <button id="archiveCaseBtn" class="border border-outline-variant hover:bg-outline-variant/10 text-outline-variant hover:text-on-surface px-4 py-3 text-body-sm font-geist rounded-none transition-all">
+                        Archive Case File
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+</main>
+
+<script>
+    // Parse ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const caseId = urlParams.get('id');
+
+    if (!caseId) {
+        alert("CRITICAL ERROR: No Case ID reference provided.");
+        window.location.href = '/cases';
+    }
+
+    // Sync Settings header info
+    async function syncHeader() {
+        try {
+            const res = await fetch('/api/settings');
+            const settings = await res.json();
+            if (settings.officerName) {
+                document.querySelector('header p.font-bold').textContent = settings.officerName;
+                document.querySelector('header p.uppercase').textContent = `Badge #${settings.badgeNumber}`;
+            }
+        } catch (e) {
+            console.error("Header settings sync error:", e);
+        }
+    }
+
+    // State
+    let caseData = {};
+
+    // Get status color styling
+    function getStatusBadgeStyle(status) {
+        if (status === 'Active') return 'bg-primary/10 text-primary border-primary';
+        if (status === 'Critical') return 'bg-tertiary-container/10 text-tertiary-container border-tertiary-container';
+        if (status === 'On Hold') return 'bg-outline/10 text-outline border-outline';
+        return 'bg-outline-variant/10 text-outline-variant border-outline-variant';
+    }
+
+    // Load case detail
+    async function loadCaseDetail() {
+        try {
+            const res = await fetch(`/api/cases/detail?id=${encodeURIComponent(caseId)}`);
+            if (res.status === 404) {
+                alert("Case file not found.");
+                window.location.href = '/cases';
+                return;
+            }
+            caseData = await res.json();
+            renderDetails();
+        } catch (e) {
+            console.error("Error retrieving case logs:", e);
+            document.getElementById('caseTitle').textContent = "CONNECTION LOST";
+        }
+    }
+
+    // Render elements
+    function renderDetails() {
+        document.getElementById('caseIdBadge').textContent = caseData.id;
+        document.getElementById('caseTitle').textContent = caseData.title;
+        document.getElementById('caseCategory').textContent = caseData.category || "General";
+        document.getElementById('caseOfficer').textContent = caseData.investigator || "-";
+        document.getElementById('caseBadge').textContent = caseData.badge || "-";
+        document.getElementById('caseDate').textContent = caseData.dateCreated || "-";
+        document.getElementById('caseDescription').textContent = caseData.description || "No description brief filed.";
+        
+        // Status Badge
+        const statusEl = document.getElementById('caseStatus');
+        statusEl.textContent = caseData.status;
+        statusEl.className = `px-3 py-1 text-xs font-bold uppercase border-l-2 ${getStatusBadgeStyle(caseData.status)}`;
+
+        // Render Evidence Vault items
+        const evidenceBody = document.getElementById('caseEvidenceBody');
+        evidenceBody.innerHTML = '';
+        if (!caseData.evidence || caseData.evidence.length === 0) {
+            evidenceBody.innerHTML = `<tr><td colspan="4" class="p-3 text-center text-outline text-body-sm">No evidence secured in custody.</td></tr>`;
+        } else {
+            caseData.evidence.forEach(e => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-surface-container-high/30 transition-colors";
+                tr.innerHTML = `
+                    <td class="p-3 text-primary font-bold">${e.id}</td>
+                    <td class="p-3 text-on-surface">${e.title}</td>
+                    <td class="p-3 text-on-surface-variant text-body-sm">${e.type}</td>
+                    <td class="p-3 text-outline text-body-sm uppercase">${e.status}</td>
+                `;
+                evidenceBody.appendChild(tr);
+            });
+        }
+
+        // Render Notes timeline
+        const notesContainer = document.getElementById('caseNotesContainer');
+        notesContainer.innerHTML = '';
+        if (!caseData.notes || caseData.notes.length === 0) {
+            notesContainer.innerHTML = `<p class="p-4 text-center text-outline font-mono text-body-sm">No history logs recorded.</p>`;
+        } else {
+            // Sort notes chronological descending (most recent first)
+            const sortedNotes = [...caseData.notes].reverse();
+            sortedNotes.forEach(n => {
+                const noteDiv = document.createElement('div');
+                noteDiv.className = "p-3 bg-surface border border-outline-variant/30 flex flex-col gap-1 hover:border-outline transition-colors";
+                noteDiv.innerHTML = `
+                    <div class="flex justify-between items-center text-[10px] text-outline font-mono">
+                        <span>[DATE: ${n.date}]</span>
+                        <span class="text-primary">AUTHORIZED</span>
+                    </div>
+                    <p class="text-body-sm font-mono text-on-surface-variant leading-relaxed">${n.text}</p>
+                `;
+                notesContainer.appendChild(noteDiv);
+            });
+        }
+    }
+
+    // Submit Notes form
+    const addNoteForm = document.getElementById('addNoteForm');
+    addNoteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const noteInput = document.getElementById('noteInput');
+        const payload = {
+            caseId: caseId,
+            note: noteInput.value
+        };
+
+        try {
+            const res = await fetch('/api/cases/add-note', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (result.success) {
+                noteInput.value = '';
+                loadCaseDetail(); // Refresh notes timeline
+            } else {
+                alert("Failed to commit progress note.");
+            }
+        } catch (err) {
+            console.error("Notes submit error:", err);
+            alert("Error sending progress updates to server.");
+        }
+    });
+
+    // Control links
+    document.getElementById('addEvidenceLinkBtn').addEventListener('click', () => {
+        window.location.href = `/evidence?caseId=${encodeURIComponent(caseId)}`;
+    });
+    document.getElementById('addEvidenceQuickBtn').addEventListener('click', () => {
+        window.location.href = `/evidence?caseId=${encodeURIComponent(caseId)}`;
+    });
+
+    document.getElementById('archiveCaseBtn').addEventListener('click', () => {
+        alert("ARCHIVE SYSTEM LOGGED: Case file locked in storage cold vaults.");
+    });
+
+    // Init
+    syncHeader();
+    loadCaseDetail();
+</script>
+</body>
+</html>

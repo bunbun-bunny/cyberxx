@@ -1,0 +1,187 @@
+{
+  "settings": {
+    "officerName": "Officer J. Doe",
+    "badgeNumber": "8821",
+    "clearance": "Top Secret",
+    "notifications": true,
+    "soundWarnings": false
+  },
+  "cases": [
+    {
+      "id": "NY-2023-9021",
+      "title": "Operation Nightshade: Cyber Extortion",
+      "description": "Investigation into a ransomware crew calling themselves 'Nightshade' targeting municipal water infrastructure. Suspects demanded 50 BTC. IP tracing led to multiple bulletproof hosting nodes.",
+      "investigator": "Sarah Chen",
+      "badge": "8822",
+      "status": "Active",
+      "category": "Cybercrime",
+      "dateCreated": "Oct 24, 2023",
+      "notes": [
+        {
+          "date": "Oct 24, 2023 08:30",
+          "text": "Case initialized. Lead investigator Chen assigned."
+        },
+        {
+          "date": "Oct 24, 2023 10:15",
+          "text": "Received ransom payload specimen. Submitting to Digital Lab for reverse engineering."
+        }
+      ]
+    },
+    {
+      "id": "NY-2023-8840",
+      "title": "Financial Fraud - Global Ledger Analysis",
+      "description": "Audit of offshore shell corporations suspected of laundering municipal construction funds. Transaction paths lead through three intermediary Baltic banks to Cayman tax havens.",
+      "investigator": "Mark Sloan",
+      "badge": "8824",
+      "status": "Critical",
+      "category": "Financial Fraud",
+      "dateCreated": "Oct 21, 2023",
+      "notes": [
+        {
+          "date": "Oct 21, 2023 09:00",
+          "text": "Whistleblower ledger received. Commencing transaction mapping."
+        },
+        {
+          "date": "Oct 22, 2023 14:20",
+          "text": "Flagged $2.4M discrepancy. Requesting bank clearance certificates."
+        }
+      ]
+    },
+    {
+      "id": "NY-2023-7712",
+      "title": "Narcotics - Waterfront Supply Chain",
+      "description": "Intercept operations targeting shipping container shipments. Suspicious cargo manifest variations detected on commercial maritime vessels originating from South America.",
+      "investigator": "James Wilson",
+      "badge": "8826",
+      "status": "On Hold",
+      "category": "Narcotics",
+      "dateCreated": "Oct 15, 2023",
+      "notes": [
+        {
+          "date": "Oct 15, 2023 11:00",
+          "text": "Seized 3kg heroin shipment from Container #408B at Port Authority Pier."
+        },
+        {
+          "date": "Oct 18, 2023 16:45",
+          "text": "Suspect driver released on bail. Port authority staff cooperation pending warrant."
+        }
+      ]
+    },
+    {
+      "id": "NY-2023-6601",
+      "title": "Homicide - Central Park Incident",
+      "description": "Investigation into a fatal stabbing on the running path near the Ramble. Victim identified as a tech consultant. No witnesses. Surveillance camera footage from surrounding streets being compiled.",
+      "investigator": "Sarah Chen",
+      "badge": "8822",
+      "status": "Closed",
+      "category": "Homicide",
+      "dateCreated": "Oct 02, 2023",
+      "notes": [
+        {
+          "date": "Oct 02, 2023 23:45",
+          "text": "Incident reported. Field unit secured the crime scene."
+        },
+        {
+          "date": "Oct 12, 2023 11:30",
+          "text": "Suspect apprehended with matching weapon. DNA match confirmed."
+        },
+        {
+          "date": "Oct 20, 2023 09:00",
+          "text": "District Attorney filed formal charges. Case closed in repository."
+        }
+      ]
+    },
+    {
+      "id": "NY-2023-5509",
+      "title": "Asset Forfeiture - District 4",
+      "description": "Seizure proceedings on commercial property and luxury vehicles linked to the illegal gambling syndicate operating in Brooklyn's industrial sector.",
+      "investigator": "Mark Sloan",
+      "badge": "8824",
+      "status": "Active",
+      "category": "Narcotics",
+      "dateCreated": "Sep 28, 2023",
+      "notes": [
+        {
+          "date": "Sep 28, 2023 10:00",
+          "text": "Forfeiture warrants executed on luxury assets."
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-101",
+      "caseId": "NY-2023-9021",
+      "title": "Encrypted Drive Dump",
+      "type": "Digital",
+      "status": "Secured",
+      "dateUploaded": "Oct 24, 2023",
+      "description": "Bit-stream copy of encrypted SATA drive recovered from the primary target location."
+    },
+    {
+      "id": "E-102",
+      "caseId": "NY-2023-9021",
+      "title": "Chat Server Logs (JSON)",
+      "type": "Digital",
+      "status": "In Analysis",
+      "dateUploaded": "Oct 24, 2023",
+      "description": "Discord chat transcripts detailing payment negotiations and server keys."
+    },
+    {
+      "id": "E-103",
+      "caseId": "NY-2023-8840",
+      "title": "Offshore Bank Account Ledger",
+      "type": "Document",
+      "status": "Secured",
+      "dateUploaded": "Oct 21, 2023",
+      "description": "Confidential financial ledger spreadsheet showcasing wire routes across three intermediate banks."
+    },
+    {
+      "id": "E-104",
+      "caseId": "NY-2023-7712",
+      "title": "GPS Tracker Logs",
+      "type": "Digital",
+      "status": "Secured",
+      "dateUploaded": "Oct 16, 2023",
+      "description": "Telemetry reports tracking suspicious delivery van movement over 48 hours."
+    },
+    {
+      "id": "E-105",
+      "caseId": "NY-2023-7712",
+      "title": "Heroin Samples (3kg)",
+      "type": "Physical",
+      "status": "Secured",
+      "dateUploaded": "Oct 15, 2023",
+      "description": "Three sealed plastic bricks containing white powder. Tested positive for heroin base."
+    }
+  ],
+  "intelligence": [
+    {
+      "id": "INTEL-001",
+      "title": "Dark Web Alias 'NiteShade' Identified",
+      "source": "Signal Intercept",
+      "type": "Signals Intel",
+      "status": "Verified",
+      "content": "IRC and Telegram chat channels monitored. Threat actor 'NiteShade' linked to Russian-speaking forums. Associated IP cluster resolves to hosting provider in Chisinau, Moldova.",
+      "dateCreated": "Oct 22, 2023"
+    },
+    {
+      "id": "INTEL-002",
+      "title": "Waterfront Cargo Manifest Anomaly",
+      "source": "Customs Database",
+      "type": "Open Source",
+      "status": "Corroborated",
+      "content": "Manifest logs show discrepancies in timber shipments from Colombia. Consignee addresses are non-existent shell business suites in Manhattan. High likelihood of narcotics shipment vectors.",
+      "dateCreated": "Oct 14, 2023"
+    },
+    {
+      "id": "INTEL-003",
+      "title": "Money Laundering Proxy Server Location",
+      "source": "HumInt informant",
+      "type": "Human Intel",
+      "status": "Unverified",
+      "content": "Field asset reports active backend node is located in the basement of 45 Main Street. Hardware configured for remote forensic wipe if main power is interrupted.",
+      "dateCreated": "Oct 18, 2023"
+    }
+  ]
+}

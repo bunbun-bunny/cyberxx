@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sentinel Tactical Interface - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#005763",
+                        "tertiary-fixed-dim": "#ffb957",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary": "#00363e",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#006877",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffddb8",
+                        "error-container": "#93000a",
+                        "secondary-container": "#ee9800",
+                        "on-surface": "#dae2fd",
+                        "outline": "#859397",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "background": "#0b1326",
+                        "surface-tint": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#6e4600",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb5",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3c494c",
+                        "on-primary-fixed": "#001f25",
+                        "secondary": "#ffb95f",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#462b00",
+                        "primary": "#8aebff",
+                        "on-secondary": "#472a00",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#ffb13b",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffd6a3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#22d3ee",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "stack-loose": "24px",
+                        "stack-compact": "8px",
+                        "container-margin": "24px",
+                        "stack-default": "16px"
+                    },
+                    "fontFamily": {
+                        "geist": ["Geist"],
+                        "mono": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 2px; }
+        
+        .corner-cut {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+        
+        .glow-box:hover {
+            border-color: #2fd9f4 !important;
+            box-shadow: 0 0 8px rgba(47, 217, 244, 0.2) !important;
+        }
+        
+        .wireframe-chart {
+            stroke-dasharray: 4;
+            animation: dash 30s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden dark">
+
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 gap-stack-default bg-surface-container border-r border-outline-variant w-64 z-50">
+    <div class="flex flex-col gap-unit mb-6">
+        <h1 class="font-headline-sm text-headline-sm font-black text-primary">Sentinel</h1>
+        <p class="font-label-caps text-label-caps uppercase tracking-widest text-outline">Tactical Interface</p>
+    </div>
+    <nav class="flex flex-col gap-2 flex-grow">
+        <a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-[#0b1326] rounded-none transition-all" href="/dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-geist text-body-md font-bold">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/cases">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <span class="font-geist text-body-md">Cases</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/evidence">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-geist text-body-md">Evidence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/intelligence">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-geist text-body-md">Intelligence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-geist text-body-md">Settings</span>
+        </a>
+    </nav>
+    <a href="/new-incident" class="mt-auto bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 transition-all active:opacity-80">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+        <span class="text-body-md">New Incident</span>
+    </a>
+</aside>
+
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 h-16 flex justify-between items-center px-container-margin z-40 bg-surface border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+        <span class="font-headline-sm text-headline-sm font-bold text-primary">Operational Dashboard</span>
+    </div>
+    <div class="flex items-center gap-stack-default">
+        <button class="p-2 hover:bg-surface-container-high rounded-none transition-colors duration-200 text-outline">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+            <div class="text-right hidden sm:block">
+                <p class="font-geist text-body-md font-bold text-on-surface">Officer J. Doe</p>
+                <p class="font-geist text-[10px] uppercase text-outline tracking-tighter">Badge #8821</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-primary">account_circle</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT CANVAS -->
+<main class="pt-16 lg:pl-64 h-screen flex flex-col bg-background">
+    <div class="flex-grow p-container-margin overflow-y-auto custom-scrollbar flex flex-col gap-6">
+        
+        <!-- OPERATIONAL OVERVIEW SECTION -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            
+            <!-- STAT 1: ACTIVE CASES -->
+            <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between glow-box transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-caps text-label-caps text-outline uppercase">Active Operations</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <h2 id="activeCasesCount" class="font-geist text-[36px] font-black text-primary leading-none">0</h2>
+                    <span class="text-outline text-body-sm font-mono">cases</span>
+                </div>
+                <p class="text-outline text-[11px] font-mono mt-2 border-t border-outline-variant/30 pt-2">System level: NOMINAL</p>
+            </div>
+
+            <!-- STAT 2: CRITICAL THREATS -->
+            <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between glow-box transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-caps text-label-caps text-outline uppercase">Critical Alerts</span>
+                    <span class="material-symbols-outlined text-[#ffb13b] text-base">warning</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <h2 id="criticalCasesCount" class="font-geist text-[36px] font-black text-[#ffb13b] leading-none">0</h2>
+                    <span class="text-outline text-body-sm font-mono">alerts</span>
+                </div>
+                <p class="text-outline text-[11px] font-mono mt-2 border-t border-outline-variant/30 pt-2">Immediate response required</p>
+            </div>
+
+            <!-- STAT 3: LOGGED EVIDENCE -->
+            <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between glow-box transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-caps text-label-caps text-outline uppercase">Evidence Vault</span>
+                    <span class="material-symbols-outlined text-primary text-base">inventory_2</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <h2 id="evidenceCount" class="font-geist text-[36px] font-black text-primary leading-none">0</h2>
+                    <span class="text-outline text-body-sm font-mono">secured</span>
+                </div>
+                <p class="text-outline text-[11px] font-mono mt-2 border-t border-outline-variant/30 pt-2">Integrity level: 100% SECURE</p>
+            </div>
+
+            <!-- STAT 4: INTEL REPORTS -->
+            <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between glow-box transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-caps text-label-caps text-outline uppercase">Intel Reports</span>
+                    <span class="material-symbols-outlined text-outline text-base">psychology</span>
+                </div>
+                <div class="mt-4 flex items-baseline gap-2">
+                    <h2 id="intelCount" class="font-geist text-[36px] font-black text-on-surface leading-none">0</h2>
+                    <span class="text-outline text-body-sm font-mono">filed</span>
+                </div>
+                <p class="text-outline text-[11px] font-mono mt-2 border-t border-outline-variant/30 pt-2">Signals & HumInt analysis</p>
+            </div>
+            
+        </section>
+
+        <!-- ANALYTICS AND WIREFRAME GRAPH SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- GRAPH CARD: ACTIVITY SENSOR -->
+            <div class="lg:col-span-2 bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-geist font-bold text-headline-sm text-primary">System Incident Frequency</h3>
+                        <p class="font-label-caps text-label-caps text-outline">Real-time incoming telemetry feed</p>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-[10px] text-primary">
+                        <span class="w-1.5 h-1.5 bg-primary animate-ping rounded-full"></span>
+                        LIVE SYNC
+                    </div>
+                </div>
+                
+                <!-- Wireframe Graph Grid -->
+                <div class="h-64 border border-outline-variant/50 relative bg-surface-container-lowest flex items-end">
+                    <!-- Graph grid lines -->
+                    <div class="absolute inset-0 flex flex-col justify-between pointer-events-none p-2">
+                        <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                        <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                        <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                        <div class="border-b border-outline-variant/10 w-full h-0"></div>
+                    </div>
+                    
+                    <!-- SVG wireframe line graph -->
+                    <svg class="w-full h-full absolute inset-0" viewBox="0 0 600 256" preserveAspectRatio="none">
+                        <!-- Gradient Fill under wireframe path -->
+                        <defs>
+                            <linearGradient id="cyanGlow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2fd9f4" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#2fd9f4" stop-opacity="0.0"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,200 L60,180 L120,220 L180,120 L240,140 L300,80 L360,150 L420,110 L480,50 L540,130 L600,100 L600,256 L0,256 Z" fill="url(#cyanGlow)"/>
+                        
+                        <!-- Primary wireframe path line -->
+                        <path class="wireframe-chart" d="M0,200 L60,180 L120,220 L180,120 L240,140 L300,80 L360,150 L420,110 L480,50 L540,130 L600,100" fill="none" stroke="#2fd9f4" stroke-width="1.5" />
+                        
+                        <!-- Intersect dots -->
+                        <circle cx="60" cy="180" r="3" fill="#2fd9f4" />
+                        <circle cx="180" cy="120" r="3" fill="#2fd9f4" />
+                        <circle cx="300" cy="80" r="3" fill="#2fd9f4" />
+                        <circle cx="480" cy="50" r="3" fill="#2fd9f4" />
+                        <circle cx="600" cy="100" r="3" fill="#2fd9f4" />
+                    </svg>
+                    
+                    <!-- Grid legends -->
+                    <span class="absolute bottom-2 left-2 font-mono text-[9px] text-outline">Q2 - 2026 LOGS</span>
+                    <span class="absolute top-2 right-2 font-mono text-[9px] text-primary">MAX FREQ: 92/HR</span>
+                </div>
+                
+                <div class="flex justify-between items-center text-[11px] font-mono text-outline border-t border-outline-variant/30 pt-3">
+                    <span>SECTOR STATUS: SECURED</span>
+                    <span>UPDATED: SECONDS AGO</span>
+                </div>
+            </div>
+
+            <!-- DIAGNOSTICS CARD: STATUS MIX -->
+            <div class="bg-surface-container border border-outline-variant p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-geist font-bold text-headline-sm text-on-surface">Resource Load Breakdown</h3>
+                    <p class="font-label-caps text-label-caps text-outline">Active cases status distribution</p>
+                </div>
+                
+                <div class="flex justify-center items-center py-6 relative">
+                    <!-- Circular Wireframe SVG Gauge -->
+                    <svg class="w-36 h-36 transform -rotate-90" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#1c2537" stroke-width="2"></circle>
+                        <!-- Active Cases Sector (60%) -->
+                        <circle id="activeCasesSector" cx="50" cy="50" r="40" fill="none" stroke="#2fd9f4" stroke-width="2.5" stroke-dasharray="251.2" stroke-dashoffset="100" class="wireframe-chart"></circle>
+                        <!-- Critical Sector (15%) -->
+                        <circle id="criticalCasesSector" cx="50" cy="50" r="40" fill="none" stroke="#ffb13b" stroke-width="2.5" stroke-dasharray="251.2" stroke-dashoffset="210"></circle>
+                    </svg>
+                    
+                    <!-- Center Metric -->
+                    <div class="absolute flex flex-col items-center">
+                        <span id="loadPercent" class="font-geist text-[24px] font-black text-primary leading-none">0%</span>
+                        <span class="font-label-caps text-[9px] text-outline">ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2 font-mono text-body-sm border-t border-outline-variant/30 pt-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 bg-primary"></span>
+                            <span>Active / Critical</span>
+                        </div>
+                        <span id="activeLoadRatio" class="font-bold text-on-surface">0/0</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2 text-outline-variant">
+                            <span class="w-2 h-2 bg-outline-variant"></span>
+                            <span>Closed / Hold</span>
+                        </div>
+                        <span id="closedLoadRatio" class="font-bold text-outline">0/0</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- RECENT SYSTEM LOGS AND TIMELINE -->
+        <section class="bg-surface-container border border-outline-variant p-6">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h3 class="font-geist font-bold text-headline-sm text-primary">Tactical Event Log</h3>
+                    <p class="font-label-caps text-label-caps text-outline">Dynamic chronological feed matching case updates</p>
+                </div>
+                <span class="font-mono text-body-sm text-outline px-3 py-1 bg-surface-container-highest border border-outline-variant">SYSTEM LIVE LOGS</span>
+            </div>
+            
+            <div class="overflow-hidden">
+                <div class="flex flex-col gap-2 divide-y divide-outline-variant/20 max-h-96 overflow-y-auto pr-2 custom-scrollbar" id="logsFeed">
+                    <!-- Dynamic logs injection here -->
+                </div>
+            </div>
+        </section>
+        
+    </div>
+</main>
+
+<script>
+    // Sync Settings header info
+    async function syncHeader() {
+        try {
+            const res = await fetch('/api/settings');
+            const settings = await res.json();
+            if (settings.officerName) {
+                document.querySelector('header p.font-bold').textContent = settings.officerName;
+                document.querySelector('header p.uppercase').textContent = `Badge #${settings.badgeNumber}`;
+            }
+        } catch (e) {
+            console.error("Header settings sync error:", e);
+        }
+    }
+
+    // Load Dashboard Stats
+    async function loadDashboard() {
+        try {
+            // Parallel fetches
+            const [casesRes, evidenceRes, intelRes] = await Promise.all([
+                fetch('/api/cases'),
+                fetch('/api/evidence'),
+                fetch('/api/intelligence')
+            ]);
+            
+            const cases = await casesRes.json();
+            const evidence = await evidenceRes.json();
+            const intel = await intelRes.json();
+            
+            // 1. Calculate counters
+            const activeCases = cases.filter(c => c.status === 'Active').length;
+            const criticalCases = cases.filter(c => c.status === 'Critical').length;
+            const holdCases = cases.filter(c => c.status === 'On Hold').length;
+            const closedCases = cases.filter(c => c.status === 'Closed').length;
+            
+            document.getElementById('activeCasesCount').textContent = activeCases;
+            document.getElementById('criticalCasesCount').textContent = criticalCases;
+            document.getElementById('evidenceCount').textContent = evidence.length;
+            document.getElementById('intelCount').textContent = intel.length;
+            
+            // 2. Load Gauge Breakdown
+            const totalCases = cases.length || 1;
+            const activePercent = Math.round(((activeCases + criticalCases) / totalCases) * 100);
+            document.getElementById('loadPercent').textContent = `${activePercent}%`;
+            
+            document.getElementById('activeLoadRatio').textContent = `${activeCases + criticalCases} / ${totalCases}`;
+            document.getElementById('closedLoadRatio').textContent = `${closedCases + holdCases} / ${totalCases}`;
+
+            // Adjust SVG gauges dynamically (251.2 is max circumference for r=40)
+            const circum = 251.2;
+            const activeOffset = circum - ((activeCases + criticalCases) / totalCases) * circum;
+            document.getElementById('activeCasesSector').setAttribute('stroke-dashoffset', activeOffset);
+            
+            const criticalOffset = circum - (criticalCases / totalCases) * circum;
+            document.getElementById('criticalCasesSector').setAttribute('stroke-dashoffset', criticalOffset);
+
+            // 3. Compile timeline event logs dynamically from case notes
+            const allLogs = [];
+            cases.forEach(c => {
+                if (c.notes && Array.isArray(c.notes)) {
+                    c.notes.forEach(note => {
+                        allLogs.push({
+                            caseId: c.id,
+                            caseTitle: c.title,
+                            investigator: c.investigator,
+                            date: note.date,
+                            text: note.text
+                        });
+                    });
+                }
+            });
+
+            // Sort logs by date. We mock simple string sorting or timestamp fallback.
+            // Since dates are formatted as "Oct 24, 2023 08:30" or similar, we can sort them.
+            allLogs.sort((a, b) => {
+                return new Date(b.date.replace(/-/g, '/')) - new Date(a.date.replace(/-/g, '/'));
+            });
+
+            const logsFeed = document.getElementById('logsFeed');
+            logsFeed.innerHTML = '';
+
+            if (allLogs.length === 0) {
+                logsFeed.innerHTML = `<p class="p-4 text-center text-outline font-mono">No operational logs recorded. Complete a new case file.</p>`;
+                return;
+            }
+
+            // Get top 8 recent logs
+            allLogs.slice(0, 8).forEach(log => {
+                const logItem = document.createElement('div');
+                logItem.className = 'py-3 flex flex-col sm:flex-row justify-between items-start gap-2 font-mono text-body-sm hover:bg-surface-container-high transition-colors px-2';
+                logItem.innerHTML = `
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <span class="text-primary font-bold">[${log.date}]</span>
+                        <span class="text-on-surface-variant font-bold hover:underline cursor-pointer" onclick="window.location.href='/case-detail?id=${log.caseId}'">${log.caseId}</span>
+                        <span class="text-on-surface">${log.text}</span>
+                    </div>
+                    <span class="text-outline text-[11px] self-end sm:self-center uppercase bg-surface-container-lowest px-2 border border-outline-variant">${log.investigator}</span>
+                `;
+                logsFeed.appendChild(logItem);
+            });
+
+        } catch (e) {
+            console.error("Dashboard operations metrics error:", e);
+        }
+    }
+
+    // Init Page load
+    syncHeader();
+    loadDashboard();
+</script>
+</body>
+</html>

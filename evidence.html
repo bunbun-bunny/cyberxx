@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sentinel Tactical Interface - Evidence Vault</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#005763",
+                        "tertiary-fixed-dim": "#ffb957",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary": "#00363e",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#006877",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffddb8",
+                        "error-container": "#93000a",
+                        "secondary-container": "#ee9800",
+                        "on-surface": "#dae2fd",
+                        "outline": "#859397",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "background": "#0b1326",
+                        "surface-tint": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#6e4600",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb5",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3c494c",
+                        "on-primary-fixed": "#001f25",
+                        "secondary": "#ffb95f",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#462b00",
+                        "primary": "#8aebff",
+                        "on-secondary": "#472a00",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#ffb13b",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffd6a3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#22d3ee",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "stack-loose": "24px",
+                        "stack-compact": "8px",
+                        "container-margin": "24px",
+                        "stack-default": "16px"
+                    },
+                    "fontFamily": {
+                        "geist": ["Geist"],
+                        "mono": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 2px; }
+        
+        tbody tr:nth-child(even) { background-color: #131b2e; }
+        tbody tr { transition: background-color 0.2s ease; }
+        
+        .corner-cut {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #2fd9f4 !important;
+            box-shadow: 0 0 8px rgba(47, 217, 244, 0.4) !important;
+            outline: none !important;
+        }
+        
+        .tactical-hover:hover { background-color: rgba(47, 217, 244, 0.08); }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden dark">
+
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 gap-stack-default bg-surface-container border-r border-outline-variant w-64 z-50">
+    <div class="flex flex-col gap-unit mb-6">
+        <h1 class="font-headline-sm text-headline-sm font-black text-primary">Sentinel</h1>
+        <p class="font-label-caps text-label-caps uppercase tracking-widest text-outline">Tactical Interface</p>
+    </div>
+    <nav class="flex flex-col gap-2 flex-grow">
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-geist text-body-md">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/cases">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <span class="font-geist text-body-md">Cases</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-[#0b1326] rounded-none transition-all" href="/evidence">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-geist text-body-md font-bold">Evidence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/intelligence">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-geist text-body-md">Intelligence</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="/settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-geist text-body-md">Settings</span>
+        </a>
+    </nav>
+    <a href="/new-incident" class="mt-auto bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 transition-all active:opacity-80">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+        <span class="text-body-md">New Incident</span>
+    </a>
+</aside>
+
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 h-16 flex justify-between items-center px-container-margin z-40 bg-surface border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+        <span class="font-headline-sm text-headline-sm font-bold text-primary">Evidence Vault Locker</span>
+    </div>
+    <div class="flex items-center gap-stack-default">
+        <button class="p-2 hover:bg-surface-container-high rounded-none transition-colors duration-200 text-outline">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+            <div class="text-right hidden sm:block">
+                <p class="font-geist text-body-md font-bold text-on-surface">Officer J. Doe</p>
+                <p class="font-geist text-[10px] uppercase text-outline tracking-tighter">Badge #8821</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-primary">account_circle</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT CANVAS -->
+<main class="pt-16 lg:pl-64 h-screen flex flex-col bg-background">
+    <div class="flex-grow p-container-margin overflow-y-auto custom-scrollbar flex flex-col gap-6">
+        
+        <!-- SEARCH & ACTION BAR -->
+        <section class="bg-surface-container-low border border-outline-variant p-4 flex flex-col sm:flex-row gap-4 justify-between items-center">
+            <div class="relative w-full sm:w-1/2">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+                <input id="searchInput" class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface" placeholder="Search by evidence ID, title, details..." type="text"/>
+            </div>
+            
+            <div class="flex gap-3 w-full sm:w-auto justify-end">
+                <select id="typeFilter" class="p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+                    <option value="">All Types</option>
+                    <option value="Digital">Digital</option>
+                    <option value="Physical">Physical</option>
+                    <option value="Document">Document</option>
+                    <option value="Audio/Video">Audio/Video</option>
+                </select>
+                <button id="openFormBtn" class="bg-primary text-[#0b1326] px-5 py-2 font-geist text-body-sm font-bold rounded-none corner-cut flex items-center gap-2 hover:brightness-110 transition-all">
+                    <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+                    Log Evidence File
+                </button>
+            </div>
+        </section>
+
+        <!-- SECURE locker TABLE -->
+        <div class="bg-surface-container border border-outline-variant rounded-none overflow-hidden shadow-2xl">
+            <div class="p-4 bg-surface-container-highest border-b border-outline-variant flex justify-between items-center">
+                <span class="font-label-caps text-label-caps text-primary uppercase">Vault Repository Chain of Custody</span>
+                <span id="evidenceLockerCount" class="font-mono text-body-sm text-outline">Showing 0 secured files</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-outline text-xs uppercase tracking-wider font-label-caps border-b border-outline-variant">
+                            <th class="p-4 w-28">Evidence ID</th>
+                            <th class="p-4 w-32">Case ID</th>
+                            <th class="p-4">Item Title</th>
+                            <th class="p-4 w-28">Type</th>
+                            <th class="p-4 w-32">Custody Status</th>
+                            <th class="p-4 w-32 text-right">Date Logged</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evidenceTableBody" class="text-body-md text-on-surface divide-y divide-outline-variant/30">
+                        <!-- Dynamic items -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+</main>
+
+<!-- MODAL: ADD EVIDENCE FORM -->
+<div id="evidenceFormModal" class="fixed inset-0 bg-surface/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-surface-container border border-primary w-full max-w-lg p-6 shadow-2xl flex flex-col gap-4">
+        <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+            <h3 class="font-geist font-black text-headline-sm text-primary uppercase">Chain of Custody Intake</h3>
+            <button id="closeFormBtn" class="text-outline hover:text-on-surface">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        
+        <form id="evidenceForm" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+                <label class="font-body-sm text-outline">Associated Case</label>
+                <select id="formCaseId" required class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface">
+                    <!-- Dynamic case options loaded here -->
+                </select>
+            </div>
+            
+            <div class="flex flex-col gap-1">
+                <label class="font-body-sm text-outline">Item Title / Designation</label>
+                <input id="formTitle" required type="text" placeholder="e.g. Suspect Device iPhone 14" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                    <label class="font-body-sm text-outline">Medium Type</label>
+                    <select id="formType" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface">
+                        <option value="Digital">Digital</option>
+                        <option value="Physical">Physical</option>
+                        <option value="Document">Document</option>
+                        <option value="Audio/Video">Audio/Video</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="font-body-sm text-outline">Initial Status</label>
+                    <select id="formStatus" class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface">
+                        <option value="Secured">Secured</option>
+                        <option value="In Analysis">In Analysis</option>
+                        <option value="Released">Released</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="font-body-sm text-outline">Details / Description</label>
+                <textarea id="formDescription" required rows="3" placeholder="Provide serial numbers, acquisition methods, hash checksums, and vault shelf locations..." class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-md text-on-surface custom-scrollbar resize-none"></textarea>
+            </div>
+            
+            <div class="flex justify-end gap-3 border-t border-outline-variant pt-4 mt-2">
+                <button type="button" id="cancelFormBtn" class="px-5 py-2 border border-outline-variant text-outline hover:text-on-surface text-body-sm font-geist rounded-none">Cancel</button>
+                <button type="submit" class="px-5 py-2 bg-primary text-[#0b1326] font-bold text-body-sm font-geist rounded-none corner-cut hover:brightness-110">Register Vault Entry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Sync Settings header info
+    async function syncHeader() {
+        try {
+            const res = await fetch('/api/settings');
+            const settings = await res.json();
+            if (settings.officerName) {
+                document.querySelector('header p.font-bold').textContent = settings.officerName;
+                document.querySelector('header p.uppercase').textContent = `Badge #${settings.badgeNumber}`;
+            }
+        } catch (e) {
+            console.error("Header settings sync error:", e);
+        }
+    }
+
+    // State variables
+    let evidence = [];
+    let cases = [];
+    
+    // Parse target Case ID filter from URL query
+    const urlParams = new URLSearchParams(window.location.search);
+    let targetCaseId = urlParams.get('caseId') || "";
+
+    // DOM Elements
+    const tableBody = document.getElementById('evidenceTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const typeFilter = document.getElementById('typeFilter');
+    const evidenceLockerCount = document.getElementById('evidenceLockerCount');
+    
+    // Modal Elements
+    const formModal = document.getElementById('evidenceFormModal');
+    const openFormBtn = document.getElementById('openFormBtn');
+    const closeFormBtn = document.getElementById('closeFormBtn');
+    const cancelFormBtn = document.getElementById('cancelFormBtn');
+    const evidenceForm = document.getElementById('evidenceForm');
+    const formCaseSelect = document.getElementById('formCaseId');
+
+    // Show/Hide Modal Logic
+    openFormBtn.addEventListener('click', () => {
+        populateCaseSelect();
+        formModal.classList.remove('hidden');
+    });
+    
+    const closeModal = () => {
+        evidenceForm.reset();
+        formModal.classList.add('hidden');
+    };
+    closeFormBtn.addEventListener('click', closeModal);
+    cancelFormBtn.addEventListener('click', closeModal);
+
+    // Populate Case selection dropdown in Modal
+    function populateCaseSelect() {
+        formCaseSelect.innerHTML = '<option value="" disabled selected>Select active operation code...</option>';
+        cases.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = `[${c.id}] ${c.title}`;
+            if (targetCaseId && c.id === targetCaseId) {
+                opt.selected = true;
+            }
+            formCaseSelect.appendChild(opt);
+        });
+    }
+
+    // Load Data
+    async function loadData() {
+        try {
+            const [casesRes, evidenceRes] = await Promise.all([
+                fetch('/api/cases'),
+                fetch('/api/evidence')
+            ]);
+            cases = await casesRes.json();
+            evidence = await evidenceRes.json();
+            
+            renderEvidence();
+        } catch (e) {
+            console.error("Failed to load evidence repository", e);
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-error">CRITICAL ERROR: Failed to retrieve evidence logs.</td></tr>`;
+        }
+    }
+
+    // Get Status Class
+    function getStatusClass(status) {
+        if (status === 'Secured') return 'bg-primary/10 text-primary border border-primary/30';
+        if (status === 'In Analysis') return 'bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/30';
+        return 'bg-outline/10 text-outline border border-outline-30';
+    }
+
+    // Render Vault List
+    function renderEvidence() {
+        const query = searchInput.value.toLowerCase().trim();
+        const type = typeFilter.value;
+        
+        const filtered = evidence.filter(e => {
+            const matchesQuery = !query || 
+                e.id.toLowerCase().includes(query) || 
+                e.title.toLowerCase().includes(query) || 
+                e.caseId.toLowerCase().includes(query) ||
+                (e.description && e.description.toLowerCase().includes(query));
+                
+            const matchesType = !type || e.type === type;
+            const matchesCaseId = !targetCaseId || e.caseId === targetCaseId;
+            
+            return matchesQuery && matchesType && matchesCaseId;
+        });
+
+        tableBody.innerHTML = '';
+        evidenceLockerCount.textContent = `Showing ${filtered.length} secured file${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-outline font-mono">NO EVIDENCE LOGGED. Vault empty.</td></tr>`;
+            return;
+        }
+
+        filtered.forEach(e => {
+            const statusClass = getStatusClass(e.status);
+            const tr = document.createElement('tr');
+            tr.className = "hover:bg-surface-container-high/50 group transition-all";
+            tr.innerHTML = `
+                <td class="p-4 font-mono text-primary font-bold">${e.id}</td>
+                <td class="p-4 font-mono text-outline-variant hover:text-primary transition-colors cursor-pointer">${e.caseId}</td>
+                <td class="p-4">
+                    <div class="font-bold text-on-surface group-hover:text-primary transition-colors">${e.title}</div>
+                    <div class="text-[11px] text-outline font-mono mt-0.5">${e.description || 'No detailed file log added.'}</div>
+                </td>
+                <td class="p-4 font-mono text-body-sm text-on-surface-variant">${e.type}</td>
+                <td class="p-4">
+                    <span class="px-2 py-0.5 text-[10px] font-bold uppercase ${statusClass}">
+                        ${e.status}
+                    </span>
+                </td>
+                <td class="p-4 text-right text-outline font-body-sm font-mono">${e.dateUploaded}</td>
+            `;
+
+            // Click on Case ID cell opens Case Details page
+            tr.querySelector('td:nth-child(2)').addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                window.location.href = `/case-detail?id=${e.caseId}`;
+            });
+
+            tableBody.appendChild(tr);
+        });
+    }
+
+    // Filter Listeners
+    searchInput.addEventListener('input', renderEvidence);
+    typeFilter.addEventListener('change', renderEvidence);
+
+    // Form Submission
+    evidenceForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        
+        const payload = {
+            caseId: document.getElementById('formCaseId').value,
+            title: document.getElementById('formTitle').value,
+            type: document.getElementById('formType').value,
+            status: document.getElementById('formStatus').value,
+            description: document.getElementById('formDescription').value
+        };
+
+        try {
+            const res = await fetch('/api/evidence', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            
+            const result = await res.json();
+            if (result.success) {
+                closeModal();
+                loadData(); // Reload list
+            } else {
+                alert("Operation failed to write to database.");
+            }
+        } catch (err) {
+            console.error("Intake submit error:", err);
+            alert("Error sending request to tactical server.");
+        }
+    });
+
+    // Init
+    syncHeader();
+    loadData();
+</script>
+</body>
+</html>

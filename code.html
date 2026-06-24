@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentinel Tactical Interface - Case Repository</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "on-primary-container": "#005763",
+                        "tertiary-fixed-dim": "#ffb957",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-primary": "#00363e",
+                        "surface-bright": "#31394d",
+                        "inverse-primary": "#006877",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffddb8",
+                        "error-container": "#93000a",
+                        "secondary-container": "#ee9800",
+                        "on-surface": "#dae2fd",
+                        "outline": "#859397",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "background": "#0b1326",
+                        "surface-tint": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-container": "#6e4600",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb5",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3c494c",
+                        "on-primary-fixed": "#001f25",
+                        "secondary": "#ffb95f",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#462b00",
+                        "primary": "#8aebff",
+                        "on-secondary": "#472a00",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-container": "#ffb13b",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#a2eeff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffd6a3",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#22d3ee",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "stack-loose": "24px",
+                        "stack-compact": "8px",
+                        "container-margin": "24px",
+                        "stack-default": "16px"
+                    },
+                    "fontFamily": {
+                        "geist": ["Geist"],
+                        "mono": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3c494c; border-radius: 2px; }
+        
+        /* Table Zebra Striping */
+        tbody tr:nth-child(even) { background-color: #131b2e; }
+        
+        /* Smooth table row transitions */
+        tbody tr {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        
+        /* Tactical corner cut clip path */
+        .corner-cut {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+        
+        /* Electric Cyan Focus Glow */
+        input:focus, select:focus {
+            border-color: #2fd9f4 !important;
+            box-shadow: 0 0 8px rgba(47, 217, 244, 0.4) !important;
+            outline: none !important;
+        }
+        
+        /* Tactical Interior Tint for Hovers */
+        .tactical-hover:hover { background-color: rgba(47, 217, 244, 0.08); }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden dark">
+<!-- SERVER RUNNER NOTIFICATION -->
+<div class="bg-primary text-[#0b1326] text-center py-2 font-geist font-bold text-body-sm flex justify-center items-center gap-2 z-[9999] relative">
+    <span class="material-symbols-outlined text-sm">terminal</span>
+    <span>STATIC PROTOTYPE. Run the backend to activate all tabs: <code class="bg-[#0b1326] text-primary px-2 py-0.5 font-mono">python server.py</code> and open <a href="http://localhost:8000/" class="underline hover:text-black">http://localhost:8000/</a></span>
+</div>
+<script>
+    if (window.location.port !== '8000') {
+        fetch('http://localhost:8000/api/settings')
+            .then(res => res.json())
+            .then(() => { window.location.href = 'http://localhost:8000/'; })
+            .catch(() => {});
+    }
+</script>
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 gap-stack-default bg-surface-container border-r border-outline-variant w-64 z-50">
+<div class="flex flex-col gap-unit mb-6">
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">Sentinel</h1>
+<p class="font-label-caps text-label-caps uppercase tracking-widest text-outline">Tactical Interface</p>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-geist text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-[#0b1326] rounded-none transition-all" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span class="font-geist text-body-md font-bold">Cases</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-geist text-body-md">Evidence</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-geist text-body-md">Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-none" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-geist text-body-md">Settings</span>
+</a>
+</nav>
+<button class="mt-auto bg-primary text-[#0b1326] font-geist font-bold px-4 py-3 rounded-none corner-cut flex items-center justify-center gap-2 transition-all active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="text-body-md">New Incident</span>
+</button>
+</aside>
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 h-16 flex justify-between items-center px-container-margin z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Case Repository</span>
+</div>
+<div class="flex items-center gap-stack-default">
+<button class="p-2 tactical-hover rounded-none transition-colors duration-200 text-outline">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right hidden sm:block">
+<p class="font-geist text-body-md font-bold text-on-surface">Officer J. Doe</p>
+<p class="font-geist text-[10px] uppercase text-outline tracking-tighter">Badge #8821</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT CANVAS -->
+<main class="pt-16 lg:pl-64 h-screen flex flex-col bg-background">
+<div class="flex-grow p-container-margin overflow-y-auto custom-scrollbar">
+<!-- SEARCH AND FILTER BLOCK -->
+<section class="bg-surface-container-low border border-outline-variant p-stack-default mb-stack-loose rounded-none">
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Large Search Bar -->
+<div class="relative flex-grow">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-none font-body-md text-on-surface" placeholder="Search case ID, title, or keywords..." type="text"/>
+</div>
+<!-- Advanced Filters Toggle -->
+<button class="flex items-center gap-2 px-6 py-3 border border-outline-variant font-geist text-body-md text-on-surface-variant tactical-hover transition-all rounded-none" id="filterToggle">
+<span class="material-symbols-outlined">tune</span>
+                    Advanced Filters
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+</button>
+<!-- Primary Quick Action -->
+<button class="bg-primary-container text-[#0b1326] px-6 py-3 font-geist text-body-md font-bold rounded-none corner-cut flex items-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">cloud_upload</span>
+                    Quick Upload
+                </button>
+</div>
+<!-- Expandable Filter Panel -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mt-stack-default pt-stack-default border-t border-outline-variant" id="filterPanel">
+<div class="flex flex-col gap-unit">
+<label class="font-body-sm text-outline">Lead Officer</label>
+<select class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+<option>All Personnel</option>
+<option>Officer Sarah Chen</option>
+<option>Detective Mark Sloan</option>
+</select>
+</div>
+<div class="flex flex-col gap-unit">
+<label class="font-body-sm text-outline">Date Range</label>
+<input class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none" type="date"/>
+</div>
+<div class="flex flex-col gap-unit">
+<label class="font-body-sm text-outline">Crime Category</label>
+<select class="w-full p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+<option>All Categories</option>
+<option>Cybercrime</option>
+<option>Financial Fraud</option>
+<option>Narcotics</option>
+</select>
+</div>
+<div class="flex flex-col gap-unit">
+<label class="font-body-sm text-outline">Status</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[11px] font-bold rounded-none border-l-2 border-t-0 border-r-0 border-b-0 border-primary cursor-pointer">Active</span>
+<span class="px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-t-0 border-r-0 border-b-0 border-outline cursor-pointer">Closed</span>
+<span class="px-3 py-1 bg-outline/10 text-outline text-[11px] font-bold rounded-none border-l-2 border-t-0 border-r-0 border-b-0 border-outline cursor-pointer">Cold</span>
+</div>
+</div>
+</div>
+</section>
+<!-- BULK ACTIONS BAR -->
+<div class="flex justify-between items-center mb-stack-compact px-2">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<input class="w-4 h-4 text-primary bg-surface-container border-outline-variant rounded-none focus:ring-primary cursor-pointer" type="checkbox"/>
+<span class="text-body-sm text-outline">Select All</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 text-body-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">ios_share</span> Export
+                    </button>
+<button class="flex items-center gap-1 text-body-sm text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">archive</span> Archive
+                    </button>
+</div>
+</div>
+<div class="text-body-sm text-outline">
+                Showing <span class="font-bold text-on-surface">1 - 10</span> of 248 cases
+            </div>
+</div>
+<!-- COMPREHENSIVE DATA TABLE -->
+<div class="bg-surface-container border border-outline-variant rounded-none overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest text-primary">
+<th class="p-4 w-12"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none focus:ring-primary" type="checkbox"/></th>
+<th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Case ID</th>
+<th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Case Title</th>
+<th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Lead Investigator</th>
+<th class="p-4 font-label-caps text-label-caps uppercase tracking-wider">Status</th>
+<th class="p-4 font-label-caps text-label-caps uppercase tracking-wider text-right">Date Created</th>
+</tr>
+</thead>
+<tbody class="text-body-md text-on-surface divide-y divide-outline-variant">
+<tr class="tactical-hover group cursor-pointer transition-colors">
+<td class="p-4"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none" type="checkbox"/></td>
+<td class="p-4 font-body-md text-primary font-bold underline-offset-4 group-hover:underline">#NY-2023-9021</td>
+<td class="p-4 font-medium">Operation Nightshade: Cyber Extortion</td>
+<td class="p-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container"></div>
+                                Sarah Chen
+                            </td>
+<td class="p-4">
+<span class="flex items-center gap-1.5 font-body-sm text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                                    Active
+                                </span>
+</td>
+<td class="p-4 text-right text-outline font-body-sm">Oct 24, 2023</td>
+</tr>
+<tr class="tactical-hover group cursor-pointer transition-colors">
+<td class="p-4"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none" type="checkbox"/></td>
+<td class="p-4 font-body-md text-primary font-bold underline-offset-4 group-hover:underline">#NY-2023-8840</td>
+<td class="p-4 font-medium">Financial Fraud - Global Ledger Analysis</td>
+<td class="p-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-container"></div>
+                                Mark Sloan
+                            </td>
+<td class="p-4">
+<span class="flex items-center gap-1.5 font-body-sm text-tertiary-container">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                                    Critical
+                                </span>
+</td>
+<td class="p-4 text-right text-outline font-body-sm">Oct 21, 2023</td>
+</tr>
+<tr class="tactical-hover group cursor-pointer transition-colors">
+<td class="p-4"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none" type="checkbox"/></td>
+<td class="p-4 font-body-md text-primary font-bold underline-offset-4 group-hover:underline">#NY-2023-7712</td>
+<td class="p-4 font-medium">Narcotics - Waterfront Supply Chain</td>
+<td class="p-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-bright"></div>
+                                James Wilson
+                            </td>
+<td class="p-4">
+<span class="flex items-center gap-1.5 font-body-sm text-outline">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                    On Hold
+                                </span>
+</td>
+<td class="p-4 text-right text-outline font-body-sm">Oct 15, 2023</td>
+</tr>
+<tr class="tactical-hover group cursor-pointer transition-colors">
+<td class="p-4"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none" type="checkbox"/></td>
+<td class="p-4 font-body-md text-primary font-bold underline-offset-4 group-hover:underline">#NY-2023-6601</td>
+<td class="p-4 font-medium">Homicide - Central Park Incident</td>
+<td class="p-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container"></div>
+                                Sarah Chen
+                            </td>
+<td class="p-4">
+<span class="flex items-center gap-1.5 font-body-sm text-outline-variant">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                                    Closed
+                                </span>
+</td>
+<td class="p-4 text-right text-outline font-body-sm">Oct 02, 2023</td>
+</tr>
+<tr class="tactical-hover group cursor-pointer transition-colors">
+<td class="p-4"><input class="w-4 h-4 bg-surface border-outline-variant rounded-none" type="checkbox"/></td>
+<td class="p-4 font-body-md text-primary font-bold underline-offset-4 group-hover:underline">#NY-2023-5509</td>
+<td class="p-4 font-medium">Asset Forfeiture - District 4</td>
+<td class="p-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-container"></div>
+                                Mark Sloan
+                            </td>
+<td class="p-4">
+<span class="flex items-center gap-1.5 font-body-sm text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                    Active
+                                </span>
+</td>
+<td class="p-4 text-right text-outline font-body-sm">Sep 28, 2023</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- PAGINATION AND CONTROLS -->
+<footer class="mt-stack-loose flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex items-center gap-4">
+<span class="text-body-sm text-outline">Results per page</span>
+<select class="p-2 bg-surface border border-outline-variant rounded-none text-body-sm text-on-surface focus:outline-none">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary">
+<span class="material-symbols-outlined">first_page</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center mx-2 gap-1">
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-[#0b1326] font-bold rounded-none">1</button>
+<button class="w-10 h-10 flex items-center justify-center tactical-hover font-bold rounded-none text-on-surface">2</button>
+<button class="w-10 h-10 flex items-center justify-center tactical-hover font-bold rounded-none text-on-surface">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-10 h-10 flex items-center justify-center tactical-hover font-bold rounded-none text-on-surface">25</button>
+</div>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-none tactical-hover text-outline hover:text-primary">
+<span class="material-symbols-outlined">last_page</span>
+</button>
+</div>
+</footer>
+</div>
+</main>
+<script>
+    // Advanced Filter Toggle Logic
+    const filterToggle = document.getElementById('filterToggle');
+    const filterPanel = document.getElementById('filterPanel');
+    let isExpanded = true;
+
+    filterToggle.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        filterPanel.classList.toggle('hidden', !isExpanded);
+        filterToggle.querySelector('.material-symbols-outlined:last-child').innerText = isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down';
+    });
+
+    // Initialize state
+    filterPanel.classList.add('hidden');
+    filterToggle.querySelector('.material-symbols-outlined:last-child').innerText = 'keyboard_arrow_down';
+
+    // Add micro-interaction to rows
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            row.style.transform = 'translateX(4px)';
+        });
+        row.addEventListener('mouseleave', () => {
+            row.style.transform = 'translateX(0px)';
+        });
+    });
+</script>
+</body></html>
